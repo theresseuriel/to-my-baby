@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, RR!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            font-family: 'Times New Roman', Times, serif; /* Times New Roman font */
+            color: #333; /* Dark font color */
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: #ff6b81;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff3b5f;
+        }
+
+        .letter-box {
+            font-family: 'Times New Roman', Times, serif; /* Ensure letter uses Times New Roman */
+            background: rgba(255, 255, 255, 0.7);
+            padding: 40px 30px;
+            border-radius: 25px;
+            max-width: 700px;
+            margin: 30px auto 0;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            line-height: 1.7;
+            font-size: 1.2em;
+            display: none;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            text-align: left;
+            color: #333;
+        }
+
+        .letter-line {
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .heart {
+            color: red;
+            font-size: 2em;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Falling hearts */
+        .falling-heart {
+            position: absolute;
+            font-size: 1.5em;
+            color: red;
+            top: -50px;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Greeting Section -->
+    <h1>Happy Valentine's Day, RR! <span class="heart">❤️</span></h1>
+    <p>I have a special letter for you 💌</p>
+    <button id="showLetterBtn">Here's a letter for you</button>
+
+    <!-- Letter Section -->
+    <div class="letter-box" id="letterBox"></div>
+
+    <!-- Background Music -->
+    <audio autoplay loop>
+        <source src="valentine-song.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const button = document.getElementById('showLetterBtn');
+        const letterBox = document.getElementById('letterBox');
+
+        // Your letter split into lines
+        const letterLines = [
+            "hi baby, happy valentine’s day! you are and will always be my valentine. i’ll always be thankful for you because ever since you came into my life, it has become softer, lighter, and more meaningful. you’ve changed my life in the best way possible.",
+            "always remember that i’m always here for you and i will always support you. i will stay with you through your good days, and especially through your bad days. you can always tell me about your struggles, and i’ll do my best to make you feel better.",
+            "you’ve always given me a reason to smile. despite everything that i’ve been through and am going through right now, i never thought of giving up and i never will, because i want to build a future with you and only you. i want to see you succeed in life because that’s what you truly deserve.",
+            "you are a very kind person, rr. you deserve every good thing in this world. may you always find a reason to be happy. i hope the people around you will always be kind to you and treat you the way you deserve.",
+            "and lastly, always remember that i love you and i will always love you. no one could ever change that."
+        ];
+
+        button.addEventListener('click', () => {
+            button.style.display = 'none';
+            letterBox.style.display = 'block';
+            letterBox.style.opacity = 1;
+
+            let index = 0;
+
+            function showLine() {
+                if (index < letterLines.length) {
+                    const lineEl = document.createElement('span');
+                    lineEl.classList.add('letter-line');
+                    letterBox.appendChild(lineEl);
+
+                    let charIndex = 0;
+                    function typeChar() {
+                        if (charIndex < letterLines[index].length) {
+                            lineEl.textContent += letterLines[index][charIndex];
+                            charIndex++;
+                            setTimeout(typeChar, 20); // typing speed
+                        } else {
+                            index++;
+                            setTimeout(showLine, 500); // pause between lines
+                        }
+                    }
+                    typeChar();
+                }
+            }
+
+            showLine();
+        });
+
+        // Falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('falling-heart');
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+            heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
+
